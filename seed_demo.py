@@ -60,7 +60,7 @@ def _ensure_task(task_id, owner_id, title, description):
 
 def seed_demo(suffixes):
     seed = derive_seed(suffixes)
-    app = create_app({'DATABASE_URL': DEMO_DATABASE_URL})
+    app = create_app({'SQLALCHEMY_DATABASE_URI': DEMO_DATABASE_URL})
     password = f'CourseDemo-{seed:02d}!'
     password_hash = generate_password_hash(password)
 

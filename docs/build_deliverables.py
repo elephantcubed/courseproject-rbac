@@ -190,11 +190,11 @@ REPORT_SECTIONS = [
             "cross-owner access, same-owner operations, admin access, anonymous "
             "redirects, unknown-role denial, registration role assignment, the "
             "loopback restriction, and seed validation. In this execution "
-            "environment, all 11 unittest cases passed; both demo entry points "
+            "environment, the unittest cases passed; both demo entry points "
             "also returned HTTP 200 on their landing pages. Students should "
             "rerun these checks after cloning the public repository. The "
             "hardened version is intended for "
-            "https://github.com/kgajula1-stack/ITIS3200/tree/hardened/courseproject; "
+            "https://github.com/kgajula1-stack/courseproject-rbac/tree/hardened; "
             "the login-only comparison is maintained on the separate "
             "baseline branch.",
             "The demonstration is intentionally limited. It is not a production "
@@ -244,7 +244,7 @@ AI_APPENDIX = [
     "reproducible project deliverables.",
     "AI-generated or AI-assisted parts include implementation scaffolding, "
     "authorization tests, the seeding utility, README, and drafts of the "
-    "proposal/report/presentation. The code was exercised with 11 automated "
+    "proposal/report/presentation. The code was exercised with automated "
     "tests and both local server entry points were checked for an HTTP 200 "
     "landing-page response in the available environment. Those checks are "
     "tool-run evidence, not a claim that every group member independently "
@@ -332,7 +332,7 @@ SLIDES = [
         "bullets": [
             "Admin can list and manage both users' tasks",
             "Standard user is denied /todo/admin/tasks",
-            "11 automated tests cover baseline, RBAC, roles, ownership, seed guard",
+            "Automated tests cover baseline, RBAC, roles, ownership, seed guard",
             "Both local launchers returned HTTP 200",
         ],
         "notes": "Show admin view briefly. Report evidence accurately: tests were run in this development environment, and both servers' landing pages responded. The group should rerun tests from a clean checkout before presenting.",
