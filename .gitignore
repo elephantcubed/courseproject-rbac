@@ -12,6 +12,7 @@ env/
 # Flask instance folder - holds the local SQLite database, never commit real
 # (even test) user data or password hashes.
 instance/
+/docs/
 
 # Local secrets
 .env

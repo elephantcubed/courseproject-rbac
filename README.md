@@ -138,24 +138,10 @@ RBAC mode; owner access; admin permissions; anonymous access; unknown-role
 default denial; role assignment during registration; the loopback guard; and
 the four-member seed formula and validation.
 
-## Course deliverables
+## Course materials
 
-`docs/` contains the refined one-page proposal (DOCX/PDF), the approximately
-five-page final report (DOCX/PDF, excluding references and AI appendix), a
-10-minute presentation deck with speaker notes, and an individual reflection
-template. Regenerate the documents and deck from the project directory with:
-
-```powershell
-python -m pip install -r docs\document-requirements.txt
-python docs\build_deliverables.py
-```
-
-The source repository is
-<https://github.com/kgajula1-stack/courseproject-rbac>.
-The approved proposal lists three group members, while the seed rule specifies
-four; the group must confirm the complete roster and privately provide all four
-suffixes before the live demo. Individual reflection forms must be completed
-separately by each student with their own contributions and evaluations.
+Course-specific reports, slides, screenshots, and AI-use records are maintained
+separately and are intentionally not included in this source repository.
 
 ## Repository map
 
@@ -167,7 +153,6 @@ separately by each student with their own contributions and evaluations.
 - `run_hardened.py` / `run_baseline.py` — hardened and local-only vulnerable modes
 - `seed_demo.py` — deterministic synthetic demo data
 - `tests/` — focused automated regression and authorization tests
-- `docs/` — proposal, final report, presentation, AI disclosure, and reflection template
 
 ## Limitations
 
