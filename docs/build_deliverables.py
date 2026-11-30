@@ -105,7 +105,7 @@ REPORT_SECTIONS = [
         "2. Mechanism design and policy",
         [
             "The primary mechanism is role-based access control. The `user` and "
-            "`admin` roles map to explicit permissions in `todor/authz.py`. "
+            "`admin` roles map to explicit permissions in `todor/authz_hardened.py`. "
             "For standard users, resource permissions are additionally scoped "
             "to task ownership (`Todo.created_by == g.user.id`). Admin permissions "
             "allow cross-owner task management and access to the administrator "
@@ -183,7 +183,9 @@ REPORT_SECTIONS = [
     (
         "5. Implementation evidence, limits, and conclusion",
         [
-            "The implementation separates policy (`todor/authz.py`), routes "
+            "The implementation separates the hardened policy "
+            "(`todor/authz_hardened.py`), baseline policy "
+            "(`todor/authz_baseline.py`), routes "
             "(`todor/todo.py`), data model (`todor/models.py`), and app mode "
             "configuration. The hardened mode is the default. Tests exercise "
             "cross-owner read/update/delete denial and unchanged data, baseline "
@@ -192,11 +194,9 @@ REPORT_SECTIONS = [
             "loopback restriction, and seed validation. In this execution "
             "environment, the unittest cases passed; both demo entry points "
             "also returned HTTP 200 on their landing pages. Students should "
-            "rerun these checks after cloning the public repository. The "
-            "hardened version is intended for "
-            "https://github.com/kgajula1-stack/courseproject-rbac/tree/hardened; "
-            "the login-only comparison is maintained on the separate "
-            "baseline branch.",
+            "rerun these checks after cloning the public repository at "
+            "https://github.com/kgajula1-stack/courseproject-rbac. Both "
+            "policies and their respective launchers are on the same branch.",
             "The demonstration is intentionally limited. It is not a production "
             "deployment and does not add CSRF protection, rate limiting, "
             "production secrets management, or a full migrations framework. "
@@ -297,7 +297,7 @@ SLIDES = [
         "title": "Where enforcement happens",
         "time": "1:10",
         "bullets": [
-            "todor/authz.py: permission map + task ownership policy",
+            "todor/authz_hardened.py: permissions + ownership checks",
             "todor/todo.py: list/create/read/update/delete/admin routes",
             "Server checks each protected request; UI visibility is not security",
             "Role comes from server-side user data, never form input",

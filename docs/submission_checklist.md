@@ -36,8 +36,8 @@ evidence and student-owned tasks against the supplied 50/40/10 rubric.
 
 ## Publication and final run
 
-- Verify both `hardened` and `baseline` branches are accessible in the public
-  repository before submitting the links.
+- Verify the public repository contains both policy files and launchers before
+  submitting the link.
 - Confirm the fourth member's name and complete the reflection template's roster.
 - Seed the live demo from the four private suffixes; do not commit suffixes or
   local demo database files.

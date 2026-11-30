@@ -34,8 +34,8 @@ the login-only baseline here is an intentionally modified teaching comparison.
 | `user` | Create tasks and list, read, update, or delete own tasks |
 | `admin` | Create tasks, manage all tasks, and open the admin task list |
 
-`todor/authz.py` defines the permission map and checks task ownership on the
-server for each read, update, and delete. The task list is also scoped by owner.
+`todor/authz_hardened.py` defines the permission map and checks task ownership
+on the server for each read, update, and delete. The task list is also scoped by owner.
 The authentication/session layer identifies the principal; it is not a
 substitute for authorization. Unknown roles have no permissions. The role is
 assigned by the server, not by the registration form. The protected task routes
@@ -46,21 +46,18 @@ The vulnerable baseline is intentionally kept small: it uses the same
 authenticated accounts and tasks but bypasses permission and ownership checks.
 It is restricted to loopback addresses and should never be exposed to a network.
 
-## Version branches
+## Two versions, one branch
 
-The public repository keeps the two versions on separate branches:
+The `main` branch contains both implementations:
 
-- `hardened` defaults to RBAC (`AUTHZ_MODE='rbac'`).
-- `baseline` defaults to the intentionally vulnerable login-only mode
-  (`AUTHZ_MODE='baseline'`).
+- `todor/authz_hardened.py` enforces roles, permissions, and ownership.
+- `todor/authz_baseline.py` deliberately allows every authenticated user's
+  request without those checks.
 
-Both use the same local-only guard when baseline mode is enabled. The
-`hardened` branch also includes the baseline launcher for side-by-side testing.
-For a version-specific checkout, use
-`git clone --branch hardened https://github.com/kgajula1-stack/courseproject-rbac.git`
-or replace `hardened` with `baseline`. If comparing separate working
-directories, seed each with the same four suffixes so account and task IDs
-match; never put the suffixes in Git.
+The shared `todor/authz.py` selects the policy for the running app.
+`run_hardened.py` and `run_baseline.py` select the respective mode; both retain
+login. Baseline mode has an additional loopback-only request guard. Never put
+student-ID suffixes or real user data in Git.
 
 ## Run locally (Windows)
 
@@ -82,24 +79,22 @@ The resulting usernames, task IDs, and shared demo password are printed:
 python seed_demo.py
 ```
 
-Use the printed account details to demonstrate the selected branch. On the
-`hardened` branch, start the hardened server:
+Use the printed account details to demonstrate both modes. Start the hardened
+server:
 
 ```powershell
-python run_demo.py
+python run_hardened.py
 ```
 
-For the local vulnerable comparison on the `hardened` branch, use another
-terminal:
+For the local vulnerable comparison, use another terminal:
 
 ```powershell
 python run_baseline.py
 ```
 
-On the `baseline` branch, `python run_demo.py` starts the baseline on
-`http://127.0.0.1:5000`. The explicit baseline launcher uses port 5001. Both
-servers bind only to `127.0.0.1`, and the baseline independently rejects
-non-loopback requests.
+The hardened server runs at `http://127.0.0.1:5000`; the baseline runs at
+`http://127.0.0.1:5001`. They share the synthetic demo database. Both bind only
+to `127.0.0.1`, and the baseline independently rejects non-loopback requests.
 
 ## Reproduce the success and failure cases
 
@@ -156,9 +151,7 @@ python docs\build_deliverables.py
 ```
 
 The source repository is
-<https://github.com/kgajula1-stack/courseproject-rbac>. The version paths are
-<https://github.com/kgajula1-stack/courseproject-rbac/tree/hardened> and
-<https://github.com/kgajula1-stack/courseproject-rbac/tree/baseline>.
+<https://github.com/kgajula1-stack/courseproject-rbac>.
 The approved proposal lists three group members, while the seed rule specifies
 four; the group must confirm the complete roster and privately provide all four
 suffixes before the live demo. Individual reflection forms must be completed
@@ -166,10 +159,12 @@ separately by each student with their own contributions and evaluations.
 
 ## Repository map
 
-- `todor/authz.py` — role permissions and task ownership authorization
+- `todor/authz_hardened.py` — role permissions and task ownership checks
+- `todor/authz_baseline.py` — deliberately missing authorization checks
+- `todor/authz.py` — selects the policy for the running app
 - `todor/todo.py` — task routes and role-aware task listing
 - `todor/models.py` — users, roles, tasks, and ownership relationship
-- `run_demo.py` / `run_baseline.py` — hardened and local-only vulnerable modes
+- `run_hardened.py` / `run_baseline.py` — hardened and local-only vulnerable modes
 - `seed_demo.py` — deterministic synthetic demo data
 - `tests/` — focused automated regression and authorization tests
 - `docs/` — proposal, final report, presentation, AI disclosure, and reflection template

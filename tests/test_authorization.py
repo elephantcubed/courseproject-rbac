@@ -96,6 +96,11 @@ class BaselineModeTests(AuthorizationTestSupport, unittest.TestCase):
         )
         self.assertEqual(response.status_code, 404)
 
+    def test_baseline_still_requires_login(self):
+        response = self.client.get(f'/todo/update/{self.task_b_id}')
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('/auth/login', response.location)
+
 
 class HardenedModeTests(AuthorizationTestSupport, unittest.TestCase):
     authz_mode = 'rbac'

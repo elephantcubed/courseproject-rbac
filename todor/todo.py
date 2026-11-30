@@ -1,8 +1,8 @@
 import logging
 
-from flask import Blueprint, current_app, render_template, request, redirect, url_for, g, flash
+from flask import Blueprint, render_template, request, redirect, url_for, g, flash
 from todor.auth import login_required
-from todor.authz import authorize_todo, permission_required
+from todor.authz import authorize_todo, list_all_tasks, permission_required
 from .models import Todo
 from todor import db
 
@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 @permission_required('todo:list')
 def index():
     """Show the current user's tasks, grouped by state in the template."""
-    if current_app.config['AUTHZ_MODE'] == 'baseline' or g.user.role == 'admin':
+    if list_all_tasks():
         todos = Todo.query.order_by(Todo.id).all()
     else:
         todos = Todo.query.filter_by(created_by=g.user.id).order_by(Todo.id).all()
