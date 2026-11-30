@@ -36,6 +36,7 @@ class AuthorizationTestSupport:
             db.session.add_all((self.task_a, self.task_b))
             db.session.commit()
             self.user_a_id = self.user_a.id
+            self.user_b_id = self.user_b.id
             self.task_a_id = self.task_a.id
             self.task_b_id = self.task_b.id
 
@@ -85,6 +86,13 @@ class BaselineModeTests(AuthorizationTestSupport, unittest.TestCase):
     def test_authenticated_standard_user_can_access_admin_view_in_baseline(self):
         self.login('user_a')
         response = self.client.get('/todo/admin/tasks')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'A private title', response.data)
+        self.assertIn(b'B private title', response.data)
+
+    def test_standard_user_task_list_exposes_every_users_tasks_in_baseline(self):
+        self.login('user_a')
+        response = self.client.get('/todo/list')
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'A private title', response.data)
         self.assertIn(b'B private title', response.data)
@@ -142,6 +150,21 @@ class HardenedModeTests(AuthorizationTestSupport, unittest.TestCase):
         self.assertEqual(delete_response.status_code, 302)
         self.assertIsNone(self.get_task(self.task_a_id))
 
+    def test_user_cannot_choose_another_owner_when_creating_a_task(self):
+        self.login('user_a')
+        response = self.client.post(
+            '/todo/create',
+            data={
+                'title': 'Task with forged owner',
+                'desc': 'The server must assign the owner.',
+                'created_by': self.user_b_id,
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        with self.app.app_context():
+            task = Todo.query.filter_by(title='Task with forged owner').one()
+            self.assertEqual(task.created_by, self.user_a_id)
+
     def test_admin_can_view_all_tasks_and_manage_another_users_task(self):
         self.login('admin')
 
@@ -175,6 +198,26 @@ class HardenedModeTests(AuthorizationTestSupport, unittest.TestCase):
         self.login('user_a')
         self.assertEqual(self.client.get('/todo/list').status_code, 403)
         self.assertEqual(self.client.get('/todo/admin/tasks').status_code, 403)
+
+    def test_unknown_role_cannot_read_update_or_delete_own_tasks(self):
+        with self.app.app_context():
+            user = db.session.get(User, self.user_a_id)
+            user.role = 'unrecognized'
+            db.session.commit()
+
+        self.login('user_a')
+        responses = (
+            self.client.get(f'/todo/update/{self.task_a_id}'),
+            self.client.post(
+                f'/todo/update/{self.task_a_id}',
+                data={'title': 'Unauthorized', 'desc': 'No'},
+            ),
+            self.client.post(f'/todo/delete/{self.task_a_id}'),
+        )
+        for response in responses:
+            self.assertEqual(response.status_code, 403)
+
+        self.assertEqual(self.get_task(self.task_a_id).title, 'A private title')
 
     def test_registration_cannot_assign_admin_role(self):
         response = self.client.post(
