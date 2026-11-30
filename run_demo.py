@@ -1,7 +1,7 @@
 from todor import create_app
 
 
-app = create_app({'DATABASE_URL': 'sqlite:///courseproject_demo.db'})
+app = create_app({'SQLALCHEMY_DATABASE_URI': 'sqlite:///courseproject_demo.db'})
 
 
 if __name__ == '__main__':

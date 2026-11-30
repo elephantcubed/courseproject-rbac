@@ -10,6 +10,11 @@ omits authorization checks and is restricted to loopback. The **`hardened`**
 branch defaults to RBAC. Keep the baseline local; do not deploy it or use real
 accounts/data.
 
+This project adapts [TaskFlow](https://github.com/JpMonestelC/task-manager-flask)
+at commit `5b04032a2a6ba6bac9e9b6ac8f606f0379567454`; see `LICENSE` for
+the upstream MIT license. The upstream version already had ownership checks;
+the login-only baseline here is an intentionally modified teaching comparison.
+
 ## Approved project proposal
 
 - **System:** a multi-user task management web app. Each task has an owner; users
@@ -57,7 +62,7 @@ The public repository keeps the two versions on separate branches:
 Both use the same local-only guard when baseline mode is enabled. The
 `hardened` branch also includes the baseline launcher for side-by-side testing.
 For a version-specific checkout, use
-`git clone --branch hardened https://github.com/kgajula1-stack/ITIS3200.git`
+`git clone --branch hardened https://github.com/kgajula1-stack/courseproject-rbac.git`
 or replace `hardened` with `baseline`. If comparing separate working
 directories, seed each with the same four suffixes so account and task IDs
 match; never put the suffixes in Git.
@@ -156,10 +161,9 @@ python docs\build_deliverables.py
 ```
 
 The source repository is
-<https://github.com/kgajula1-stack/ITIS3200>. The version paths are
-<https://github.com/kgajula1-stack/ITIS3200/tree/hardened/courseproject> and
-<https://github.com/kgajula1-stack/ITIS3200/tree/baseline/courseproject>.
-Publish both branches before submitting those links.
+<https://github.com/kgajula1-stack/courseproject-rbac>. The version paths are
+<https://github.com/kgajula1-stack/courseproject-rbac/tree/hardened> and
+<https://github.com/kgajula1-stack/courseproject-rbac/tree/baseline>.
 The approved proposal lists three group members, while the seed rule specifies
 four; the group must confirm the complete roster and privately provide all four
 suffixes before the live demo. Individual reflection forms must be completed

@@ -3,7 +3,7 @@ from todor import create_app
 
 app = create_app({
     'AUTHZ_MODE': 'baseline',
-    'DATABASE_URL': 'sqlite:///courseproject_demo.db',
+    'SQLALCHEMY_DATABASE_URI': 'sqlite:///courseproject_demo.db',
 })
 
 

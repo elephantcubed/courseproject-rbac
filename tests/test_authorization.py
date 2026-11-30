@@ -10,12 +10,13 @@ class AuthorizationTestSupport:
     def setUp(self):
         self.app = create_app({
             'AUTHZ_MODE': self.authz_mode,
-            'DATABASE_URL': 'sqlite:///:memory:',
+            'SQLALCHEMY_DATABASE_URI': 'sqlite:///:memory:',
             'TESTING': True,
             'SECRET_KEY': 'test-only-key',
         })
         self.client = self.app.test_client()
         with self.app.app_context():
+            self.assertEqual(str(db.engine.url), 'sqlite:///:memory:')
             self.user_a = User(
                 'user_a', generate_password_hash('password'),
                 'user-a@example.test',
