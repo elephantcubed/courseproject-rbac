@@ -98,6 +98,14 @@ def login():
 @bp.before_app_request
 def load_logged_in_user():
     """Populate g.user for every request from the session, if any."""
+
+        # Small note for the sake of clarity: 
+        # This authentication boundary only uses the session cookie
+        # in order to figure out who the user is.
+        # This is kept separate from authz.py, which is responsible 
+        # for actually deciding the permissions/restrictions for said user.
+        # This is done to properly follow the security principle of
+        # separation of authentication and authorization.
     user_id = session.get('user_id')
 
     if user_id is None:
@@ -106,7 +114,7 @@ def load_logged_in_user():
         # A plain get_or_404 here would 500/404 every request for a session
         # left over from a deleted account instead of just logging the
         # visitor out - fall back to an anonymous session in that case.
-        g.user = User.query.get(user_id)
+        g.user = db.session.get(User, user_id)
         if g.user is None:
             session.clear()
 
